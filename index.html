@@ -1,0 +1,162 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SONGIFY</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #101018;
+  color: white;
+  font-family: Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 25px;
+}
+
+.container {
+  width: 100%;
+  max-width: 430px;
+  text-align: center;
+}
+
+.logo {
+  font-size: 38px;
+  font-weight: bold;
+  letter-spacing: 3px;
+  margin-bottom: 12px;
+}
+
+.logo span {
+  color: #b48aff;
+}
+
+.subtitle {
+  color: #aaa5b7;
+  font-size: 15px;
+  margin-bottom: 35px;
+}
+
+.upload {
+  display: block;
+  border: 2px dashed #7655a8;
+  border-radius: 20px;
+  padding: 35px 15px;
+  cursor: pointer;
+  background: #1b1925;
+}
+
+.upload .icon {
+  font-size: 48px;
+  margin-bottom: 15px;
+}
+
+.upload p {
+  color: #aaa5b7;
+  font-size: 13px;
+}
+
+input {
+  display: none;
+}
+
+#preview {
+  display: none;
+  width: 100%;
+  max-height: 350px;
+  object-fit: contain;
+  border-radius: 15px;
+  margin-top: 20px;
+}
+
+button {
+  width: 100%;
+  padding: 17px;
+  border: none;
+  border-radius: 14px;
+  margin-top: 22px;
+  background: #a77aff;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.4;
+}
+
+.footer {
+  margin-top: 30px;
+  color: #777181;
+  font-size: 12px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="logo">SONG<span>IFY</span> 🎵</div>
+
+  <div class="subtitle">
+    Encuentra la canción perfecta para tu foto.
+  </div>
+
+  <label class="upload" for="photo">
+    <div class="icon">📸</div>
+    <strong>Sube tu fotografía</strong>
+    <p>Selecciona una imagen de tu galería</p>
+  </label>
+
+  <input type="file" id="photo" accept="image/*">
+
+  <img id="preview" alt="Vista previa de tu foto">
+
+  <button id="continue" disabled>
+    ENCONTRAR MI CANCIÓN
+  </button>
+
+  <div class="footer">
+    Tu foto, tu estilo, tu música.
+  </div>
+
+</div>
+
+<script>
+const photo = document.getElementById("photo");
+const preview = document.getElementById("preview");
+const button = document.getElementById("continue");
+
+let imageURL = null;
+
+photo.addEventListener("change", function() {
+  const file = this.files[0];
+
+  if (!file) return;
+
+  if (imageURL) URL.revokeObjectURL(imageURL);
+
+  imageURL = URL.createObjectURL(file);
+  preview.src = imageURL;
+  preview.style.display = "block";
+  button.disabled = false;
+});
+
+button.addEventListener("click", function() {
+  alert("¡Perfecto! Tu fotografía está preparada. Pronto conectaremos la inteligencia artificial de SONGIFY.");
+});
+</script>
+
+</body>
+</html>
