@@ -285,8 +285,10 @@ button.addEventListener("click", async function() {
         "Content-Type": "application/json"
       },
       body: JSON.stringify({
-        imageBase64: imageBase64,
-        mimeType: "image/jpeg"
+  imageBase64: imageBase64,
+  mimeType: "image/jpeg",
+  genre: document.getElementById("genre").value
+})
       })
     });
 
