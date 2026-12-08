@@ -120,7 +120,30 @@ button:disabled {
 
 <div class="container">
 
-  <div class="logo">SONG<span>IFY</span> 🎵</div>
+  <div class="logo">
+  <svg class="logo-icon" viewBox="0 0 64 64" fill="none"
+       xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="musicGradient" x1="10" y1="5" x2="55" y2="60">
+        <stop stop-color="#ff45bd"/>
+        <stop offset="1" stop-color="#873cff"/>
+      </linearGradient>
+    </defs>
+    <path d="M39 10V43" stroke="url(#musicGradient)"
+          stroke-width="7" stroke-linecap="round"/>
+    <path d="M39 10L55 5V35" stroke="url(#musicGradient)"
+          stroke-width="7" stroke-linecap="round"
+          stroke-linejoin="round"/>
+    <ellipse cx="27" cy="46" rx="12" ry="8"
+             transform="rotate(-20 27 46)"
+             fill="#ff45bd"/>
+    <ellipse cx="43" cy="39" rx="12" ry="8"
+             transform="rotate(-20 43 39)"
+             fill="#873cff"/>
+  </svg>
+
+  SONG<span>FY</span>
+</div>
 
   <div class="subtitle">
     Encuentra la canción perfecta para tu foto.
