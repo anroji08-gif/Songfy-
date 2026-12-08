@@ -29,14 +29,28 @@ body {
 }
 
 .logo {
-  font-size: 38px;
-  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font-size: 39px;
+  font-weight: 900;
   letter-spacing: 3px;
   margin-bottom: 12px;
+  text-shadow: 0 0 20px #c026ff66;
 }
 
 .logo span {
-  color: #b48aff;
+  background: linear-gradient(90deg, #ff3fbd, #a855ff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.logo-icon {
+  width: 48px;
+  height: 48px;
+  filter: drop-shadow(0 0 9px #e83dff);
 }
 
 .subtitle {
