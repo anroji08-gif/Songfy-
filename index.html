@@ -1,14 +1,15 @@
+
 <!DOCTYPE html>
 <html lang="es">
-<head><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%23ff45bd'/%3E%3Cstop offset='1' stop-color='%23873cff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='22' fill='%23101018'/%3E%3Cpath d='M58 18v48M58 18l24-7v43' stroke='url(%23g)' stroke-width='9' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cellipse cx='40' cy='70' rx='17' ry='12' transform='rotate(-20 40 70)' fill='%23ff45bd'/%3E%3Cellipse cx='66' cy='59' rx='17' ry='12' transform='rotate(-20 66 59)' fill='%23873cff'/%3E%3C/svg%3E">
+<head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SONGFY</title>
 
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23101018'/%3E%3Ctext x='50' y='72' font-size='65' text-anchor='middle' fill='%23ff45bd'%3E♫%3C/text%3E%3C/svg%3E">
+
 <style>
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
@@ -18,14 +19,15 @@ body {
   font-family: Arial, sans-serif;
   display: flex;
   justify-content: center;
-  align-items: center;
+  align-items: flex-start;
   padding: 25px;
 }
 
 .container {
   width: 100%;
-  max-width: 430px;
+  max-width: 500px;
   text-align: center;
+  margin: 25px auto;
 }
 
 .logo {
@@ -56,7 +58,7 @@ body {
 .subtitle {
   color: #aaa5b7;
   font-size: 15px;
-  margin-bottom: 35px;
+  margin-bottom: 30px;
 }
 
 .upload {
@@ -78,7 +80,7 @@ body {
   font-size: 13px;
 }
 
-input {
+#photo {
   display: none;
 }
 
@@ -91,19 +93,19 @@ input {
   margin-top: 20px;
 }
 
-  .genre-section {
-  margin-top: 22px;
+.section {
+  margin-top: 23px;
   text-align: left;
 }
 
-.genre-section label {
+.section label {
   display: block;
   margin-bottom: 10px;
   color: #e8dafa;
   font-weight: bold;
 }
 
-#genre {
+select, .artist-input {
   width: 100%;
   padding: 15px;
   border-radius: 12px;
@@ -113,14 +115,31 @@ input {
   font-size: 15px;
   outline: none;
 }
-  
+
+.artist-search {
+  display: flex;
+  gap: 8px;
+}
+
+.artist-input {
+  min-width: 0;
+  flex: 1;
+}
+
+.small-button {
+  width: auto;
+  margin: 0;
+  padding: 0 17px;
+  white-space: nowrap;
+}
+
 button {
   width: 100%;
   padding: 17px;
   border: none;
   border-radius: 14px;
   margin-top: 22px;
-  background: #a77aff;
+  background: linear-gradient(90deg, #a77aff, #e34dbd);
   color: white;
   font-size: 16px;
   font-weight: bold;
@@ -129,6 +148,133 @@ button {
 
 button:disabled {
   opacity: 0.4;
+  cursor: not-allowed;
+}
+
+#artistResults {
+  margin-top: 12px;
+}
+
+.artist-option {
+  display: block;
+  width: 100%;
+  margin: 7px 0;
+  padding: 13px;
+  text-align: left;
+  background: #292336;
+  border: 1px solid #514064;
+  border-radius: 10px;
+  font-size: 14px;
+}
+
+.artist-option.selected {
+  border: 2px solid #d17aff;
+  background: #39254d;
+}
+
+.selected-artist {
+  display: none;
+  margin-top: 12px;
+  padding: 12px;
+  background: #292336;
+  border-radius: 10px;
+  color: #e8dafa;
+  font-size: 13px;
+}
+
+.clear-artist {
+  display: none;
+  margin-top: 8px;
+  padding: 9px;
+  background: #403047;
+  font-size: 13px;
+}
+
+#status {
+  color: #c9b8df;
+  font-size: 14px;
+  line-height: 1.5;
+  margin-top: 20px;
+  white-space: pre-wrap;
+}
+
+#results {
+  display: none;
+  margin-top: 25px;
+  text-align: left;
+}
+
+.results-title {
+  font-size: 20px;
+  font-weight: bold;
+  margin-bottom: 15px;
+  text-align: center;
+}
+
+.song-card {
+  background: #1b1925;
+  border: 1px solid #382b4b;
+  border-radius: 15px;
+  padding: 15px;
+  margin-bottom: 13px;
+}
+
+.song-top {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.song-artwork {
+  width: 68px;
+  height: 68px;
+  object-fit: cover;
+  border-radius: 10px;
+  background: #30263d;
+  flex-shrink: 0;
+}
+
+.song-info {
+  min-width: 0;
+}
+
+.song-title {
+  font-weight: bold;
+  font-size: 16px;
+  overflow-wrap: anywhere;
+}
+
+.song-artist {
+  color: #c6a9ec;
+  font-size: 14px;
+  margin-top: 5px;
+}
+
+.song-reason {
+  color: #aaa5b7;
+  font-size: 13px;
+  line-height: 1.5;
+  margin-top: 12px;
+}
+
+.song-card audio {
+  width: 100%;
+  margin-top: 13px;
+  height: 38px;
+}
+
+.no-preview {
+  color: #9990a5;
+  font-size: 12px;
+  margin-top: 12px;
+}
+
+.song-link {
+  display: inline-block;
+  color: #d7a4ff;
+  font-size: 13px;
+  margin-top: 12px;
+  text-decoration: none;
 }
 
 .footer {
@@ -140,33 +286,29 @@ button:disabled {
 </head>
 
 <body>
-
 <div class="container">
 
   <div class="logo">
-  <svg class="logo-icon" viewBox="0 0 64 64" fill="none"
-       xmlns="http://www.w3.org/2000/svg">
-    <defs>
-      <linearGradient id="musicGradient" x1="10" y1="5" x2="55" y2="60">
-        <stop stop-color="#ff45bd"/>
-        <stop offset="1" stop-color="#873cff"/>
-      </linearGradient>
-    </defs>
-    <path d="M39 10V43" stroke="url(#musicGradient)"
-          stroke-width="7" stroke-linecap="round"/>
-    <path d="M39 10L55 5V35" stroke="url(#musicGradient)"
-          stroke-width="7" stroke-linecap="round"
-          stroke-linejoin="round"/>
-    <ellipse cx="27" cy="46" rx="12" ry="8"
-             transform="rotate(-20 27 46)"
-             fill="#ff45bd"/>
-    <ellipse cx="43" cy="39" rx="12" ry="8"
-             transform="rotate(-20 43 39)"
-             fill="#873cff"/>
-  </svg>
-
-  SONG<span>FY</span>
-</div>
+    <svg class="logo-icon" viewBox="0 0 64 64" fill="none"
+         xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="musicGradient" x1="10" y1="5" x2="55" y2="60">
+          <stop stop-color="#ff45bd"/>
+          <stop offset="1" stop-color="#873cff"/>
+        </linearGradient>
+      </defs>
+      <path d="M39 10V43" stroke="url(#musicGradient)"
+            stroke-width="7" stroke-linecap="round"/>
+      <path d="M39 10L55 5V35" stroke="url(#musicGradient)"
+            stroke-width="7" stroke-linecap="round"
+            stroke-linejoin="round"/>
+      <ellipse cx="27" cy="46" rx="12" ry="8"
+               transform="rotate(-20 27 46)" fill="#ff45bd"/>
+      <ellipse cx="43" cy="39" rx="12" ry="8"
+               transform="rotate(-20 43 39)" fill="#873cff"/>
+    </svg>
+    SONG<span>FY</span>
+  </div>
 
   <div class="subtitle">
     Encuentra la canción perfecta para tu foto.
@@ -180,26 +322,51 @@ button:disabled {
 
   <input type="file" id="photo" accept="image/*">
 
-<div class="genre-section">
-  <label for="genre">🎧 ¿Qué género musical prefieres?</label>
-  <select id="genre">
-    <option value="Sin preferencia">Todos los géneros</option>
-    <option value="Trap">🔥 Trap</option>
-    <option value="Reggaetón">💃 Reggaetón</option>
-    <option value="Rap">🎤 Rap</option>
-    <option value="Pop">❤️ Pop</option>
-    <option value="R&B">🌙 R&B</option>
-    <option value="Rock">🎸 Rock</option>
-    <option value="Electrónica">⚡ Electrónica</option>
-    <option value="Indie">🎶 Indie</option>
-  </select>
-</div>
+  <div class="section">
+    <label for="genre">🎧 ¿Qué género musical prefieres?</label>
+    <select id="genre">
+      <option value="Sin preferencia">Todos los géneros</option>
+      <option value="Trap">🔥 Trap</option>
+      <option value="Reggaetón">💃 Reggaetón</option>
+      <option value="Rap">🎤 Rap</option>
+      <option value="Pop">❤️ Pop</option>
+      <option value="R&B">🌙 R&B</option>
+      <option value="Rock">🎸 Rock</option>
+      <option value="Electrónica">⚡ Electrónica</option>
+      <option value="Indie">🎶 Indie</option>
+    </select>
+  </div>
 
-<img id="preview" alt="Vista previa de tu foto">
+  <div class="section">
+    <label for="artistQuery">🔎 ¿Quieres canciones de algún artista?</label>
+    <div class="artist-search">
+      <input
+        class="artist-input"
+        type="text"
+        id="artistQuery"
+        placeholder="Ej. Hecky, Anuel, Bad Bunny..."
+      >
+      <button class="small-button" id="searchArtist" type="button">
+        Buscar
+      </button>
+    </div>
+
+    <div id="artistResults"></div>
+
+    <div class="selected-artist" id="selectedArtist"></div>
+    <button class="clear-artist" id="clearArtist" type="button">
+      Quitar artista seleccionado
+    </button>
+  </div>
+
+  <img id="preview" alt="Vista previa de tu foto">
 
   <button id="continue" disabled>
     ENCONTRAR MI CANCIÓN
   </button>
+
+  <div id="status"></div>
+  <div id="results"></div>
 
   <div class="footer">
     Tu foto, tu estilo, tu música.
@@ -207,32 +374,43 @@ button:disabled {
 
 </div>
 
-
-
 <script>
+const API_URL = "https://songify-ai.anroji08.workers.dev/";
+
 const photo = document.getElementById("photo");
 const preview = document.getElementById("preview");
 const button = document.getElementById("continue");
-
-const API_URL = "https://songify-ai.anroji08.workers.dev/";
+const genre = document.getElementById("genre");
+const artistQuery = document.getElementById("artistQuery");
+const searchArtistButton = document.getElementById("searchArtist");
+const artistResults = document.getElementById("artistResults");
+const selectedArtistBox = document.getElementById("selectedArtist");
+const clearArtistButton = document.getElementById("clearArtist");
+const statusBox = document.getElementById("status");
+const resultsBox = document.getElementById("results");
 
 let selectedFile = null;
+let selectedArtist = null;
 
-const results = document.createElement("div");
-results.style.cssText = `
-  margin-top: 25px;
-  padding: 18px;
-  background: #1b1925;
-  border-radius: 15px;
-  color: white;
-  text-align: left;
-  white-space: pre-wrap;
-  line-height: 1.6;
-  display: none;
-`;
-button.after(results);
+async function callAPI(data) {
+  const response = await fetch(API_URL, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify(data)
+  });
 
-// Cuando seleccionas una fotografía
+  const result = await response.json();
+
+  if (!response.ok) {
+    throw new Error(result.details || result.error || "Error del servidor");
+  }
+
+  return result;
+}
+
+// Seleccionar fotografía
 photo.addEventListener("change", function() {
   const file = this.files[0];
 
@@ -245,21 +423,184 @@ photo.addEventListener("change", function() {
 
   selectedFile = file;
 
+  if (preview.src.startsWith("blob:")) {
+    URL.revokeObjectURL(preview.src);
+  }
+
   preview.src = URL.createObjectURL(file);
   preview.style.display = "block";
 
-  results.style.display = "none";
+  resultsBox.style.display = "none";
+  statusBox.textContent = "";
   button.disabled = false;
 });
 
-// Cuando pulsas encontrar mi canción
+// Buscar artistas
+searchArtistButton.addEventListener("click", async function() {
+  const query = artistQuery.value.trim();
+
+  if (query.length < 2) {
+    statusBox.textContent = "Escribe al menos dos letras del artista.";
+    return;
+  }
+
+  searchArtistButton.disabled = true;
+  artistResults.textContent = "";
+  statusBox.textContent = "🔎 Buscando artistas...";
+
+  try {
+    const data = await callAPI({
+      action: "searchArtists",
+      query
+    });
+
+    artistResults.textContent = "";
+    statusBox.textContent = "";
+
+    if (!data.artists || data.artists.length === 0) {
+      artistResults.textContent = "No hemos encontrado artistas. Prueba otro nombre.";
+      return;
+    }
+
+    data.artists.forEach(artist => {
+      const option = document.createElement("button");
+      option.type = "button";
+      option.className = "artist-option";
+
+      const name = document.createElement("strong");
+      name.textContent = artist.artistName;
+
+      const detail = document.createElement("div");
+      detail.style.color = "#aaa5b7";
+      detail.style.marginTop = "5px";
+      detail.textContent = artist.genre || "Artista";
+
+      option.appendChild(name);
+      option.appendChild(detail);
+
+      option.addEventListener("click", function() {
+        selectedArtist = artist;
+
+        selectedArtistBox.textContent =
+          "✓ Artista seleccionado: " + artist.artistName;
+
+        selectedArtistBox.style.display = "block";
+        clearArtistButton.style.display = "block";
+
+        artistResults.textContent = "";
+        statusBox.textContent = "";
+      });
+
+      artistResults.appendChild(option);
+    });
+
+  } catch (error) {
+    statusBox.textContent = "No se pudo buscar el artista: " + error.message;
+  } finally {
+    searchArtistButton.disabled = false;
+  }
+});
+
+// También permitir buscar pulsando Enter
+artistQuery.addEventListener("keydown", function(event) {
+  if (event.key === "Enter") {
+    event.preventDefault();
+    searchArtistButton.click();
+  }
+});
+
+// Quitar artista
+clearArtistButton.addEventListener("click", function() {
+  selectedArtist = null;
+  selectedArtistBox.style.display = "none";
+  clearArtistButton.style.display = "none";
+  artistResults.textContent = "";
+});
+
+// Crear tarjetas de canciones
+function showSongs(songs) {
+  resultsBox.textContent = "";
+  resultsBox.style.display = "block";
+
+  const heading = document.createElement("div");
+  heading.className = "results-title";
+  heading.textContent = "🎶 TUS CANCIONES PERFECTAS";
+  resultsBox.appendChild(heading);
+
+  songs.forEach((song, index) => {
+    const card = document.createElement("div");
+    card.className = "song-card";
+
+    const top = document.createElement("div");
+    top.className = "song-top";
+
+    if (song.artworkUrl) {
+      const artwork = document.createElement("img");
+      artwork.className = "song-artwork";
+      artwork.src = song.artworkUrl;
+      artwork.alt = "Portada de " + song.title;
+      top.appendChild(artwork);
+    }
+
+    const info = document.createElement("div");
+    info.className = "song-info";
+
+    const title = document.createElement("div");
+    title.className = "song-title";
+    title.textContent = (index + 1) + ". " + song.title;
+
+    const artist = document.createElement("div");
+    artist.className = "song-artist";
+    artist.textContent = song.artist;
+
+    info.appendChild(title);
+    info.appendChild(artist);
+    top.appendChild(info);
+    card.appendChild(top);
+
+    const reason = document.createElement("div");
+    reason.className = "song-reason";
+    reason.textContent = song.reason || "Una canción que puede encajar con tu fotografía.";
+
+    card.appendChild(reason);
+
+    if (song.previewUrl) {
+      const audio = document.createElement("audio");
+      audio.controls = true;
+      audio.preload = "none";
+      audio.src = song.previewUrl;
+      audio.setAttribute("aria-label", "Escuchar previa de " + song.title);
+
+      card.appendChild(audio);
+    } else {
+      const noPreview = document.createElement("div");
+      noPreview.className = "no-preview";
+      noPreview.textContent = "La previa no está disponible para esta canción.";
+      card.appendChild(noPreview);
+    }
+
+    if (song.trackUrl) {
+      const link = document.createElement("a");
+      link.className = "song-link";
+      link.href = song.trackUrl;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = "Ver canción completa ↗";
+      card.appendChild(link);
+    }
+
+    resultsBox.appendChild(card);
+  });
+}
+
+// Analizar fotografía
 button.addEventListener("click", async function() {
   if (!selectedFile) return;
 
   button.disabled = true;
   button.textContent = "ANALIZANDO TU FOTO...";
-  results.style.display = "block";
-  results.textContent = "🎵 SONGFY está buscando tu canción perfecta...";
+  resultsBox.style.display = "none";
+  statusBox.textContent = "🎵 SONGFY está buscando tu canción perfecta...";
 
   try {
     const image = await createImageBitmap(selectedFile);
@@ -277,44 +618,45 @@ button.addEventListener("click", async function() {
 
     const ctx = canvas.getContext("2d");
     ctx.drawImage(image, 0, 0, canvas.width, canvas.height);
-
     image.close();
 
     const imageBase64 = canvas.toDataURL("image/jpeg", 0.8);
 
-    const response = await fetch(API_URL, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({
-        imageBase64: imageBase64,
-        mimeType: "image/jpeg",
-        genre: document.getElementById("genre").value
-      })
-    });
+    const requestData = {
+      imageBase64,
+      mimeType: "image/jpeg",
+      genre: genre.value
+    };
 
-    const data = await response.json();
-
-    if (!response.ok) {
-      throw new Error(data.details || data.error || "Error del servidor");
+    if (selectedArtist) {
+      requestData.artistId = selectedArtist.artistId;
+      requestData.artistName = selectedArtist.artistName;
     }
 
-    results.textContent = "🎶 TUS CANCIONES PERFECTAS\n\n" +
-      data.recommendations;
+    const data = await callAPI(requestData);
+
+    if (!data.recommendations || data.recommendations.length === 0) {
+      throw new Error(
+        data.message || "No encontramos canciones. Prueba con otro artista o género."
+      );
+    }
+
+    statusBox.textContent =
+      "¡Hemos encontrado " + data.recommendations.length + " canciones para ti!";
+
+    showSongs(data.recommendations);
 
   } catch (error) {
-    results.textContent =
+    statusBox.textContent =
       "No hemos podido analizar tu fotografía.\n\n" +
       error.message +
       "\n\nInténtalo de nuevo.";
+  } finally {
+    button.disabled = false;
+    button.textContent = "ENCONTRAR MI CANCIÓN";
   }
-
-  button.disabled = false;
-  button.textContent = "ENCONTRAR MI CANCIÓN";
 });
 </script>
-  
-  
+
 </body>
 </html>
