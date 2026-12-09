@@ -246,6 +246,21 @@ photo.addEventListener("change", function() {
   preview.src = URL.createObjectURL(file);
   preview.style.display = "block";
 
+  button.disabled = false;
+});
+
+  if (!file) return;
+
+  if (!file.type.startsWith("image/")) {
+    alert("Selecciona una fotografía válida.");
+    return;
+  }
+
+  selectedFile = file;
+
+  preview.src = URL.createObjectURL(file);
+  preview.style.display = "block";
+
   results.style.display = "none";
   button.disabled = false;
 });
