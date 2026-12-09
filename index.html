@@ -208,6 +208,7 @@ button:disabled {
 </div>
 
 
+
 <script>
 const photo = document.getElementById("photo");
 const preview = document.getElementById("preview");
@@ -231,23 +232,9 @@ results.style.cssText = `
 `;
 button.after(results);
 
+// Cuando seleccionas una fotografía
 photo.addEventListener("change", function() {
   const file = this.files[0];
-
-  if (!file) return;
-
-  if (!file.type.startsWith("image/")) {
-    alert("Selecciona una fotografía válida.");
-    return;
-  }
-
-  selectedFile = file;
-
-  preview.src = URL.createObjectURL(file);
-  preview.style.display = "block";
-
-  button.disabled = false;
-});
 
   if (!file) return;
 
@@ -265,6 +252,7 @@ photo.addEventListener("change", function() {
   button.disabled = false;
 });
 
+// Cuando pulsas encontrar mi canción
 button.addEventListener("click", async function() {
   if (!selectedFile) return;
 
@@ -300,10 +288,9 @@ button.addEventListener("click", async function() {
         "Content-Type": "application/json"
       },
       body: JSON.stringify({
-  imageBase64: imageBase64,
-  mimeType: "image/jpeg",
-  genre: document.getElementById("genre").value
-})
+        imageBase64: imageBase64,
+        mimeType: "image/jpeg",
+        genre: document.getElementById("genre").value
       })
     });
 
@@ -327,6 +314,7 @@ button.addEventListener("click", async function() {
   button.textContent = "ENCONTRAR MI CANCIÓN";
 });
 </script>
+  
   
 </body>
 </html>
